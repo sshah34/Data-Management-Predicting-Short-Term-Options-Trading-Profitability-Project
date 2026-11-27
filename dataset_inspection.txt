@@ -1,0 +1,187 @@
+
+==================================================
+EPU
+==================================================
+Total rows: 15304
+Columns: ['observation_date', 'USEPUINDXD']
+Data types:
+observation_date        str
+USEPUINDXD          float64
+First 3 rows:
+observation_date  USEPUINDXD
+      1985-01-01      103.83
+      1985-01-02      296.43
+      1985-01-03       56.06
+
+==================================================
+GPR
+==================================================
+Total rows: 15302
+Columns: ['DAY', 'N10D', 'GPRD', 'GPRD_ACT', 'GPRD_THREAT', 'date', 'GPRD_MA30', 'GPRD_MA7', 'event', 'var_name', 'var_label']
+Data types:
+DAY                     int64
+N10D                    int64
+GPRD                  float64
+GPRD_ACT              float64
+GPRD_THREAT           float64
+date           datetime64[us]
+GPRD_MA30             float64
+GPRD_MA7              float64
+event                     str
+var_name                  str
+var_label                 str
+First 3 rows:
+     DAY  N10D       GPRD   GPRD_ACT  GPRD_THREAT       date  GPRD_MA30   GPRD_MA7 event var_name                                        var_label
+19850101   216 230.039429 275.197601   153.027985 1985-01-01 230.039429 230.039429   NaN      DAY                                              DAY
+19850102   315 115.676971 146.772064    87.444572 1985-01-02 172.858200 172.858200   NaN     N10D Number of articles (10 recent newspapers, 1985-)
+19850103   374  97.428459 158.937653    29.459934 1985-01-03 147.714951 147.714951   NaN     GPRD                 Daily GPR (Index: 1985:2019=100)
+
+==================================================
+DGS1
+==================================================
+Total rows: 1305
+Columns: ['observation_date', 'DGS1']
+Data types:
+observation_date        str
+DGS1                float64
+First 3 rows:
+observation_date  DGS1
+      2021-11-03  0.17
+      2021-11-04  0.14
+      2021-11-05  0.14
+
+==================================================
+DGS1MO
+==================================================
+Total rows: 1305
+Columns: ['observation_date', 'DGS1MO']
+Data types:
+observation_date        str
+DGS1MO              float64
+First 3 rows:
+observation_date  DGS1MO
+      2021-11-03    0.05
+      2021-11-04    0.05
+      2021-11-05    0.05
+
+==================================================
+DGS3MO
+==================================================
+Total rows: 1305
+Columns: ['observation_date', 'DGS3MO']
+Data types:
+observation_date        str
+DGS3MO              float64
+First 3 rows:
+observation_date  DGS3MO
+      2021-11-03    0.05
+      2021-11-04    0.04
+      2021-11-05    0.05
+
+==================================================
+VIX
+==================================================
+Total rows: 9309
+Columns: ['DATE', 'OPEN', 'HIGH', 'LOW', 'CLOSE']
+Data types:
+DATE         str
+OPEN     float64
+HIGH     float64
+LOW      float64
+CLOSE    float64
+First 3 rows:
+      DATE  OPEN  HIGH   LOW  CLOSE
+01/02/1990 17.24 17.24 17.24  17.24
+01/03/1990 18.19 18.19 18.19  18.19
+01/04/1990 19.22 19.22 19.22  19.22
+
+==================================================
+Information Memo
+==================================================
+Total rows: 742
+Columns: ['number', 'post date', 'ex/eff date', ' title']
+Data types:
+number         int64
+post date        str
+ex/eff date      str
+ title           str
+First 3 rows:
+ number   post date ex/eff date                                                                                    title
+  60161 Nov-05-2026 Nov-19-2026  ProShares UltraShort Semiconductors - Reverse Split Option Symbol: SSG New Symbol: SSG1
+  60160 Nov-05-2026 Nov-19-2026 ProShares UltraPro Short MidCap400 - Reverse Split Option Symbol: SMDD New Symbol: SMDD1
+  60159 Nov-05-2026 Nov-19-2026          ProShares Short Russell2000 - Reverse Split Option Symbol: RWM New Symbol: RWM1
+
+==================================================
+Dividends
+==================================================
+Total rows: 5
+Columns: ['symbol', 'ex_dividend_date', 'dividend_per_share']
+Data types:
+symbol                    str
+ex_dividend_date          str
+dividend_per_share    float64
+First 3 rows:
+symbol ex_dividend_date  dividend_per_share
+  AAPL       2025-08-11                0.26
+  AAPL       2025-11-10                0.26
+  AAPL       2026-02-09                0.26
+
+==================================================
+Options
+==================================================
+Total rows: 73556
+Columns: ['symbol', 'expiration', 'strike', 'right', 'created', 'last_trade', 'open', 'high', 'low', 'close', 'volume', 'count', 'bid_size', 'bid_exchange', 'bid', 'bid_condition', 'ask_size', 'ask_exchange', 'ask', 'ask_condition']
+Data types:
+symbol               str
+expiration           str
+strike           float64
+right                str
+created              str
+last_trade           str
+open             float64
+high             float64
+low              float64
+close            float64
+volume             int64
+count              int64
+bid_size           int64
+bid_exchange       int64
+bid              float64
+bid_condition      int64
+ask_size           int64
+ask_exchange       int64
+ask              float64
+ask_condition      int64
+First 3 rows:
+symbol expiration  strike right                      created                   last_trade  open  high  low  close  volume  count  bid_size  bid_exchange    bid  bid_condition  ask_size  ask_exchange    ask  ask_condition
+  AAPL 2026-08-28   135.0  CALL 2026-08-03T17:20:11.098-0400 2026-08-03T00:00:00.000-0400   0.0   0.0  0.0    0.0       0      0         2            42 166.65             50         2             9 170.40             50
+  AAPL 2026-08-28   135.0   PUT 2026-08-03T17:20:11.098-0400 2026-08-03T00:00:00.000-0400   0.0   0.0  0.0    0.0       0      0         0            69   0.00             50        11            11   2.13             50
+  AAPL 2026-08-14   135.0  CALL 2026-08-03T17:20:11.098-0400 2026-08-03T00:00:00.000-0400   0.0   0.0  0.0    0.0       0      0         1            22 166.40             50         8            42 170.25             50
+
+==================================================
+Stocks
+==================================================
+Total rows: 21
+Columns: ['created', 'last_trade', 'open', 'high', 'low', 'close', 'volume', 'count', 'bid_size', 'bid_exchange', 'bid', 'bid_condition', 'ask_size', 'ask_exchange', 'ask', 'ask_condition']
+Data types:
+created              str
+last_trade           str
+open             float64
+high             float64
+low              float64
+close            float64
+volume             int64
+count              int64
+bid_size           int64
+bid_exchange       int64
+bid              float64
+bid_condition      int64
+ask_size           int64
+ask_exchange       int64
+ask              float64
+ask_condition      int64
+First 3 rows:
+                     created                   last_trade   open   high    low  close   volume   count  bid_size  bid_exchange    bid  bid_condition  ask_size  ask_exchange    ask  ask_condition
+2026-08-03T17:15:26.566-0400 2026-08-03T17:15:26.444-0400 309.60 311.80 302.56 303.42 73810733 1380125        40             1 303.65              0        80             1 303.75              0
+2026-08-04T17:15:16.606-0400 2026-08-04T17:15:14.527-0400 302.50 310.42 301.32 309.38 67820519 1099512        80            65 310.45              0        80             1 310.55              0
+2026-08-05T17:15:31.109-0400 2026-08-05T17:15:28.191-0400 309.16 311.71 305.67 311.00 49132448  952593        40             7 311.23              0       200             7 311.52              0
