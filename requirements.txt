@@ -6,4 +6,5 @@ python-dotenv
 openpyxl
 scikit-learn
 matplotlib
-seabornxlrd
+seaborn
+xlrd

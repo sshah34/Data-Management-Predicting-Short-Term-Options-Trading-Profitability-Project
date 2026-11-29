@@ -16,3 +16,4 @@ data/processed/
 
 # Operating system files
 .DS_Store
+/database/profitability_dataset.csv
