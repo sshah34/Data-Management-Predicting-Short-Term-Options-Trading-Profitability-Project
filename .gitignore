@@ -17,3 +17,7 @@ data/processed/
 # Operating system files
 .DS_Store
 /database/profitability_dataset.csv
+
+# Modeling (local only, large files)
+modeling/data/
+modeling/models/
