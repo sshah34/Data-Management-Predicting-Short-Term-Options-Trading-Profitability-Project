@@ -1,0 +1,9 @@
+{
+  "logistic_regression": {
+    "C": 0.01
+  },
+  "random_forest": {
+    "max_depth": 8,
+    "min_samples_leaf": 50
+  }
+}

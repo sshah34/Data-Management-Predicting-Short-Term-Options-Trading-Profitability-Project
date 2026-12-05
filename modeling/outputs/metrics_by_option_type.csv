@@ -1,0 +1,5 @@
+Model,Option type,Profitable rate,Precision,Recall,PR-AUC
+Logistic Regression,CALL,0.2508,0.2969,0.7296,0.2566
+Logistic Regression,PUT,0.2227,0.4689,0.4351,0.4669
+Random Forest,CALL,0.2508,0.3049,0.7875,0.3844
+Random Forest,PUT,0.2227,0.6457,0.1541,0.4528
