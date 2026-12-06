@@ -1,0 +1,43 @@
+fit 250,000 | validation 255,454 | test 281,131 | test profitable rate 0.2368
+
+FEATURE SETS (gradient boosting). Pick by VALIDATION PR-AUC; test is only for reporting.
+variable set                         val PR-AUC test PR-AUC test ROC-AUC
+A: all 30 original variables             0.2790      0.3983       0.7284
+B: without market-wide variables         0.2450      0.3704       0.7193
+C: B + engineered variables              0.2434      0.3589       0.7119
+D: all 30 + engineered variables         0.2666      0.3942       0.7253
+
+DROP ONE VARIABLE GROUP (gradient boosting, PR-AUC)
+all 30 variables                     val 0.2790  test 0.3983
+drop Implied volatility              val 0.2729 (-0.0062)  test 0.4126 (+0.0143)
+drop Greeks                          val 0.2649 (-0.0142)  test 0.4175 (+0.0192)
+drop Contract terms                  val 0.2819 (+0.0029)  test 0.3948 (-0.0035)
+drop Underlying price                val 0.3922 (+0.1132)  test 0.3165 (-0.0818)
+drop Quote spread                    val 0.2774 (-0.0017)  test 0.4155 (+0.0172)
+drop Liquidity and activity          val 0.2744 (-0.0047)  test 0.4217 (+0.0234)
+drop Market volatility (VIX)         val 0.2636 (-0.0154)  test 0.3969 (-0.0013)
+drop Economic uncertainty (EPU)      val 0.2699 (-0.0091)  test 0.3989 (+0.0007)
+drop Geopolitical risk (GPR)         val 0.2730 (-0.0060)  test 0.3836 (-0.0147)
+drop Interest rates                  val 0.2747 (-0.0044)  test 0.4059 (+0.0076)
+
+If validation and test disagree about a group, the effect is not reliable.
+
+ACCURACY vs ALWAYS PREDICTING 'NOT PROFITABLE' (0.7632 on the test set)
+
+Logistic Regression [2s]
+  accuracy at threshold 0.5: 0.7264
+  threshold chosen on validation = 0.95: accuracy 0.7632, precision 0.250, recall 0.000, trades flagged 0.00%
+  ROC-AUC 0.673 | PR-AUC 0.308
+  share profitable among the top 1% / 5% / 10% of scores: 0.118 / 0.238 / 0.275  (overall 0.237)
+
+Random Forest [11s]
+  accuracy at threshold 0.5: 0.7609
+  threshold chosen on validation = 0.70: accuracy 0.7632, precision 0.000, recall 0.000, trades flagged 0.00%
+  ROC-AUC 0.702 | PR-AUC 0.360
+  share profitable among the top 1% / 5% / 10% of scores: 0.395 / 0.429 / 0.363  (overall 0.237)
+
+Gradient Boosting (extra model) [5s]
+  accuracy at threshold 0.5: 0.7501
+  threshold chosen on validation = 0.95: accuracy 0.7633, precision 1.000, recall 0.000, trades flagged 0.00%
+  ROC-AUC 0.728 | PR-AUC 0.398
+  share profitable among the top 1% / 5% / 10% of scores: 0.420 / 0.472 / 0.445  (overall 0.237)
