@@ -128,7 +128,8 @@ def build_features(obs, rates, dividends):
     is_call = (obs["option_type"] == "CALL").to_numpy()
     crossed = obs["crossed_quote"].to_numpy(dtype=bool)
 
-    # --- Simple features ---------------------------------------------------------
+    # Simple features
+
     # Days to expiration: calendar days from the observation date to expiration
     dte = (obs["expiration_date"] - obs["observation_date"]).dt.days.to_numpy()
     years = dte / DAYS_IN_YEAR
@@ -148,7 +149,8 @@ def build_features(obs, rates, dividends):
     with np.errstate(all="ignore"):
         spread_pct = np.where(quote_ok & (mid > 0), (ask - bid) / mid * 100.0, np.nan)
 
-    # --- Inputs for implied volatility and Greeks -----------------------------------
+    # Inputs for implied volatility and Greeks
+    
     rate = interpolate_risk_free_rate(obs["observation_date"], years, rates)
     div_yield = trailing_dividend_yield(
         obs.assign(underlying_price=stock_clean), dividends

@@ -9,7 +9,7 @@ Run from the repository root (each option takes about 1-3 minutes):
 
 Every option saves charts (PNG) and tables (CSV) to modeling/outputs/ whose names start with 05_.
 
-Honest method
+Honest method:
 -------------
 Choices (variable sets, the share of trades to flag) are made on earlier, validation data only.
 The test set (the last 20% of dates) is used only to report the final result.
@@ -54,7 +54,7 @@ BOOSTING_DEFAULT = dict(max_iter=200, learning_rate=0.06, max_depth=6, min_sampl
 BOOSTING_CAREFUL = dict(max_iter=150, learning_rate=0.05, max_depth=3, min_samples_leaf=1000, l2_regularization=10.0)
 
 
-# --------------------------------------------------------------------------- helpers
+# helpers
 def boosting(**settings):
     return HistGradientBoostingClassifier(random_state=RANDOM_STATE, **(settings or BOOSTING_DEFAULT))
 
@@ -109,7 +109,7 @@ def prepare():
     return data, train, test
 
 
-# --------------------------------------------------------------------------- 1. variable sets
+# 1. variable sets
 def feature_sets(data):
     (Xf, yf), (Xv, yv), (Xt, yt) = data["fit"], data["val"], data["test"]
     rows = []
@@ -140,7 +140,7 @@ def feature_sets(data):
     print("Saved 05_variable_sets.png / .csv\n")
 
 
-# --------------------------------------------------------------------------- 2. drop-one-group
+# 2. drop-one-group
 def ablate(data):
     (Xf, yf), (Xv, yv), (Xt, yt) = data["fit"], data["val"], data["test"]
 
@@ -176,7 +176,7 @@ def ablate(data):
     print("Saved 05_drop_one_group.png / .csv\n")
 
 
-# --------------------------------------------------------------------------- 3. accuracy vs baseline
+# 3. accuracy vs baseline
 def thresholds(data):
     (Xf, yf), (Xv, yv), (Xt, yt) = data["fit"], data["val"], data["test"]
     cols = FEATURES
@@ -233,7 +233,7 @@ def thresholds(data):
     print("Saved 05_accuracy_vs_baseline.png, 05_top_score_precision.png, 05_accuracy_by_flag_share.csv\n")
 
 
-# --------------------------------------------------------------------------- 4. validated method
+# 4. validated method
 def beat_baseline(train, test):
     """
     Decision rule: flag only the top q% of trades (by model score) as 'profitable'; call the rest
