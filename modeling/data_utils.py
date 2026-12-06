@@ -14,7 +14,7 @@ from config import (DATABASE_DIR, DATASET_PATH, FEATURES, ID_COLUMNS, LOG_COLUMN
                     RANDOM_STATE, SQL_PATH, TARGET, TEST_FRACTION)
 
 
-# --------------------------------------------------------------------------- loading
+# loading
 def download_dataset():
     """Run modeling_dataset.sql on Neon and save the result as a local CSV (read-only query)."""
     sys.path.insert(0, str(DATABASE_DIR))
@@ -49,7 +49,7 @@ def load_dataset(refresh=False):
     return df.sort_values(["entry_date", "contract_id"]).reset_index(drop=True)
 
 
-# --------------------------------------------------------------------------- splitting
+# splitting
 def chronological_split(df, test_fraction=TEST_FRACTION):
     """
     Split by entry DATE, never at random.
@@ -86,7 +86,7 @@ def forward_chaining_folds(df, n_folds=3):
     return folds
 
 
-# --------------------------------------------------------------------------- features
+# features
 def make_xy(df):
     """Build the predictor table X and the target y. Identifier and date columns are excluded."""
     X = df.copy()
@@ -98,7 +98,7 @@ def make_xy(df):
     return X, df[TARGET].astype(int).to_numpy()
 
 
-# --------------------------------------------------------------------------- models
+# models
 def logistic_pipeline(C=1.0):
     """
     Everything is fitted on training data only, because it is inside the Pipeline:
