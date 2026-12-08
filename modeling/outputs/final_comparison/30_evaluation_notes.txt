@@ -1,0 +1,70 @@
+FINAL MODEL COMPARISON
+
+Test observations: 281,131
+Profitable observations: 66,560
+Positive-class prevalence: 23.6758%
+Majority-class accuracy: 76.3242%
+
+Evaluation configurations: 117
+
+METRIC DEFINITIONS
+
+Accuracy:
+Fraction of correctly classified observations.
+
+Precision:
+Fraction of predicted profitable options that
+were actually profitable.
+
+Recall:
+Fraction of profitable options correctly identified.
+
+F1:
+Harmonic mean of precision and recall.
+
+ROC-AUC:
+Ability to rank positive observations above
+negative observations.
+
+PR-AUC:
+Average precision, emphasizing performance
+on the minority class.
+
+METHODOLOGY
+
+Existing evaluation results were consolidated.
+No models were retrained.
+
+Fixed selection strategies are reported separately
+from validation-selected classification thresholds.
+
+The composite score is an experimental ranking
+criterion, not a classification accuracy.
+
+LIMITATIONS
+
+The test period was repeatedly examined throughout
+model development. Comparisons are exploratory and
+require confirmation on a fresh holdout period.
+
+Fixed global top-3-percent selection is retrospective
+and is not directly equivalent to a deployable
+classification threshold.
+
+The source audit identifies missing files and
+incompatible result formats.
+
+Selection categories are inferred from saved strategy
+names and should be verified before publication.
+
+Individual best metrics may come from different
+models and must not be combined into one result.
+
+The neural networks did not converge within the
+specified training iteration limit.
+
+Balanced Random Forest evaluation results were
+preserved, but its trained estimator was not saved.
+
+The dataset contains correlated option observations
+from a limited number of companies and trading dates.

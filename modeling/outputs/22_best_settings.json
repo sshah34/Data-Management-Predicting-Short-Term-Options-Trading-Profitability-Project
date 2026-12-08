@@ -1,0 +1,93 @@
+{
+    "Best composite": {
+        "Accuracy": 0.7398467026824096,
+        "Precision": 0.427729596589209,
+        "Recall": 0.2367937114026954,
+        "F1": 0.30111168430593244,
+        "PR-AUC": 0.38485079572713815,
+        "ROC-AUC": 0.718403463583089,
+        "Brier": 0.18482009012396722,
+        "Method": "Uncalibrated",
+        "Call threshold": 0.675,
+        "Put threshold": 0.225,
+        "Composite": 0.8867563733638419
+    },
+    "Best F1": {
+        "Accuracy": 0.5779539237228675,
+        "Precision": 0.3444339705087628,
+        "Recall": 0.8526100546073714,
+        "F1": 0.4876292856228923,
+        "PR-AUC": 0.38485079572713815,
+        "ROC-AUC": 0.718403463583089,
+        "Brier": 0.18482009012396722,
+        "Method": "Uncalibrated",
+        "Call threshold": 0.05,
+        "Put threshold": 0.05,
+        "Composite": 0.8481518261503251
+    },
+    "Shared threshold": {
+        "Accuracy": 0.7379580790613269,
+        "Precision": 0.4241979770944627,
+        "Recall": 0.23239049257269212,
+        "F1": 0.295147314970021,
+        "PR-AUC": 0.38485079572713815,
+        "ROC-AUC": 0.718403463583089,
+        "Brier": 0.16299778669372939,
+        "Method": "Global calibration",
+        "Call threshold": 0.375,
+        "Put threshold": 0.375,
+        "Composite": 0.8825223431710335
+    },
+    "Uncalibrated": {
+        "Accuracy": 0.7398467026824096,
+        "Precision": 0.427729596589209,
+        "Recall": 0.2367937114026954,
+        "F1": 0.30111168430593244,
+        "PR-AUC": 0.38485079572713815,
+        "ROC-AUC": 0.718403463583089,
+        "Brier": 0.18482009012396722,
+        "Method": "Uncalibrated",
+        "Call threshold": 0.675,
+        "Put threshold": 0.225,
+        "Composite": 0.8867563733638419
+    },
+    "Global calibration": {
+        "Accuracy": 0.7307473278773793,
+        "Precision": 0.432306473515111,
+        "Recall": 0.24531994174782085,
+        "F1": 0.30153270824702044,
+        "PR-AUC": 0.38485079572713815,
+        "ROC-AUC": 0.718403463583089,
+        "Brier": 0.16299778669372939,
+        "Method": "Global calibration",
+        "Call threshold": 0.425,
+        "Put threshold": 0.3,
+        "Composite": 0.8865705461916413
+    },
+    "Separate calibration": {
+        "Accuracy": 0.7111492428294313,
+        "Precision": 0.4317661057380299,
+        "Recall": 0.2698240389394194,
+        "F1": 0.3043773591164335,
+        "PR-AUC": 0.37368335214779325,
+        "ROC-AUC": 0.7047195366070996,
+        "Brier": 0.16728307661912012,
+        "Method": "Separate calibration",
+        "Call threshold": 0.45,
+        "Put threshold": 0.25,
+        "Composite": 0.8737604303089775
+    },
+    "High precision": {
+        "Accuracy": 0.7289067812479763,
+        "Precision": 0.6100877989774651,
+        "Recall": 0.14066930179012715,
+        "F1": 0.16227174276099463,
+        "PR-AUC": 0.37368335214779325,
+        "ROC-AUC": 0.7047195366070996,
+        "Brier": 0.16728307661912012,
+        "Method": "Separate calibration",
+        "Call threshold": 0.725,
+        "Put threshold": 0.3,
+        "Composite": 0.7927646419427116
+    }
+}
