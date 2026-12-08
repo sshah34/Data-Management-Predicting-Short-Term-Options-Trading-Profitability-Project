@@ -6,10 +6,7 @@ python-dotenv
 openpyxl
 scikit-learn
 matplotlib
-seaborn
 xlrd
-xgboost
-optuna
+scipy
+joblib
 lightgbm
-catboost
-imbalanced-learn
