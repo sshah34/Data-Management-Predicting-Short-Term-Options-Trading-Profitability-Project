@@ -1,0 +1,58 @@
+{
+    "Best composite": {
+        "Accuracy": 0.7589063821182188,
+        "Precision": 0.4730706970801524,
+        "Recall": 0.2366238677494823,
+        "F1": 0.304191006840838,
+        "PR-AUC": 0.4186199870586942,
+        "ROC-AUC": 0.7379068672538928,
+        "Optimized GB weight": 0.0,
+        "General GB weight": 1.0,
+        "LightGBM weight": 0.0,
+        "Call threshold": 0.7,
+        "Put threshold": 0.4,
+        "Composite": 0.9253293470698588
+    },
+    "Best F1": {
+        "Accuracy": 0.5890654825517819,
+        "Precision": 0.35006986388018535,
+        "Recall": 0.8743055494967059,
+        "F1": 0.4983805336753821,
+        "PR-AUC": 0.41215302604978504,
+        "ROC-AUC": 0.7385443212175375,
+        "Optimized GB weight": 0.5,
+        "General GB weight": 0.5,
+        "LightGBM weight": 0.0,
+        "Call threshold": 0.05,
+        "Put threshold": 0.1,
+        "Composite": 0.8730137348199327
+    },
+    "Best ensemble": {
+        "Accuracy": 0.760775385010828,
+        "Precision": 0.47202708625038864,
+        "Recall": 0.24470237067267528,
+        "F1": 0.31389890311085483,
+        "PR-AUC": 0.41731250262541425,
+        "ROC-AUC": 0.7408595688233586,
+        "Optimized GB weight": 0.25,
+        "General GB weight": 0.75,
+        "LightGBM weight": 0.0,
+        "Call threshold": 0.6,
+        "Put threshold": 0.45,
+        "Composite": 0.9250642159582692
+    },
+    "Best PR-AUC": {
+        "Accuracy": 0.7589063821182188,
+        "Precision": 0.4730706970801524,
+        "Recall": 0.2366238677494823,
+        "F1": 0.304191006840838,
+        "PR-AUC": 0.4186199870586942,
+        "ROC-AUC": 0.7379068672538928,
+        "Optimized GB weight": 0.0,
+        "General GB weight": 1.0,
+        "LightGBM weight": 0.0,
+        "Call threshold": 0.7,
+        "Put threshold": 0.4,
+        "Composite": 0.9253293470698588
+    }
+}
