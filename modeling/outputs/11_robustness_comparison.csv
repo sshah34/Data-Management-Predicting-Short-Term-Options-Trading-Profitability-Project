@@ -1,3 +1,0 @@
-Model,Positive days,Total days,Positive companies,Total companies,Bootstrap lower (%),Bootstrap upper (%)
-Original Gradient Boosting,4,13,2,8,-7.596024799409372,2.229503489418281
-Historical Gradient Boosting,4,13,4,7,-16.771008087475444,3.0740006469539467
