@@ -1,16 +1,3 @@
-"""
-Step 4: which features matter?
-
-Run from the repository root:
-    python modeling/04_feature_importance.py
-
-1. Logistic Regression: standardized coefficients (positive = raises the chance of profit).
-2. Random Forest: built-in importance.
-3. Grouped permutation importance for BOTH models: shuffle a whole group (IV, Greeks,
-   liquidity, VIX, EPU, GPR, ...) on the test set and measure how much PR-AUC drops.
-   A bigger drop means the model relied on that group more.
-"""
-
 import joblib
 import matplotlib
 matplotlib.use("Agg")

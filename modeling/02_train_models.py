@@ -1,15 +1,3 @@
-"""
-Step 2: tune and train Logistic Regression and Random Forest.
-
-Run from the repository root:
-    python modeling/02_train_models.py            # full run (Random Forest can take 10+ minutes)
-    python modeling/02_train_models.py --quick    # small, fast run to test that everything works
-
-Tuning uses time-ordered cross-validation (train on earlier dates, validate on the next
-block) on a sample of the training data, scored by PR-AUC because the classes are imbalanced.
-The test set is never used here.
-"""
-
 import argparse
 import json
 import time

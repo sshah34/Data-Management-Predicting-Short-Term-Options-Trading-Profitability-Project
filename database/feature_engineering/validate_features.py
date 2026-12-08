@@ -1,23 +1,18 @@
 """
-Read-only validation of the option_features table in Neon. Changes nothing.
-
-Run from the repository root (after features have been written):
-    python database/feature_engineering/validate_features.py
-
-It checks record counts, key integrity, missing values, numeric sanity, coverage of
-Person 2's 1,312,647 eligible trades, and re-calculates a handful of rows by hand.
+checks record counts, key integrity, missing values, numeric sanity, coverage of
+the 1,312,647 eligible trades, and re-calculates a handful of rows by hand.
 """
 
 import sys
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parent.parent))  # database/ (connection.py, Person 2's script)
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))  # database/ (connection.py)
 
 import pandas as pd
 from sqlalchemy import text
 
 from connection import engine
-from integrate_prediction_dataset import ELIGIBLE_TRADES   # Person 2's exact definition of an eligible trade
+from integrate_prediction_dataset import ELIGIBLE_TRADES   
 from feature_calculations import FEATURE_COLUMNS, build_features, prepare_rates
 
 QUALITY = "o.ask > 0 AND o.bid >= 0 AND o.ask >= o.bid AND o.crossed_quote = FALSE"

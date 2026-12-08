@@ -1,17 +1,5 @@
-"""
-Read-only check of how full the Neon database is.
 
-Run from the repository root:
-    python database/feature_engineering/check_storage.py
-
-Neon's free plan has a small storage limit (check the real number in the Neon console
-under Billing / Usage; the team notes say 1 GB, but verify). Tell this script the limit:
-
-    NEON_STORAGE_LIMIT_MB=512 python database/feature_engineering/check_storage.py
-
-The default is a cautious 512 MB. The row-size numbers below are rough estimates, so
-treat the projection as a warning, not a guarantee.
-"""
+# Read-only check of how full the Neon database is because we have a max size of 1 GB on the free plan
 
 import os
 import sys
@@ -27,7 +15,7 @@ SAFETY_FRACTION = 0.90                 # never plan to fill more than 90% of the
 
 # Rough bytes per row including the primary-key index (estimates, verified after insert)
 BYTES_PER_FEATURE_ROW = 200
-BYTES_PER_PREDICTION_ROW = 260         # Person 2's table: more indexes
+BYTES_PER_PREDICTION_ROW = 260       
 PREDICTION_ROWS = 1_312_647
 
 

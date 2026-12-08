@@ -1,18 +1,7 @@
-"""
-Self-test for american_options.py. No database needed.
-
-Run from the repository root:
-    python database/feature_engineering/test_american_options.py
-
-It checks the American-option approximation against a slow but very accurate
-binomial tree, then checks implied volatility and the Greeks.
-"""
-
 import time
 import numpy as np
 
 from american_options import american_price, european_call, european_put, implied_volatility, greeks
-
 
 def binomial_american(S, K, T, r, q, sigma, is_call, steps=1500):
     """Cox-Ross-Rubinstein binomial tree for an American option (reference answer)."""
@@ -39,8 +28,6 @@ def binomial_american(S, K, T, r, q, sigma, is_call, steps=1500):
 def main():
     rng = np.random.default_rng(42)
     failures = 0
-
-    # 1. American approximation vs binomial tree 
     print("1. Approximation vs 1500-step binomial tree (60 random cases)")
     errors, rel_errors = [], []
     for _ in range(60):
@@ -65,7 +52,7 @@ def main():
     print("   PASS" if ok else "   FAIL")
     failures += not ok
 
-    # 2. American call with no dividends equals the European call
+
     print("2. American call without dividends equals the European call")
     S, K, T, r, sigma = 100.0, 95.0, 60 / 365, 0.04, 0.3
     am = float(american_price(S, K, T, r, 0.0, sigma, True)[0])
@@ -74,7 +61,7 @@ def main():
     print(f"   American {am:.6f} vs European {eu:.6f}  ", "PASS" if ok else "FAIL")
     failures += not ok
 
-    # 3. American put is worth at least the European put and at least intrinsic
+
     print("3. American put >= European put and >= intrinsic value")
     S, K, T, r, sigma = 80.0, 100.0, 90 / 365, 0.05, 0.25
     am = float(american_price(S, K, T, r, 0.0, sigma, False)[0])
@@ -83,7 +70,7 @@ def main():
     print(f"   American {am:.4f}, European {eu:.4f}, intrinsic {K - S:.4f}  ", "PASS" if ok else "FAIL")
     failures += not ok
 
-    # 4. Implied volatility round trip 
+
     print("4. Implied volatility round trip (10,000 random options)")
     n = 10_000
     S = rng.uniform(20, 400, n)
@@ -96,6 +83,8 @@ def main():
     price = american_price(S, K, T, r, q, true_sigma, is_call)
     iv, status = implied_volatility(price, S, K, T, r, q, is_call)
     solved = status == "ok"
+
+
     # Options that are almost pure intrinsic value carry no volatility information
     # (price barely moves with volatility), so only count options with real time value.
     intrinsic = np.where(is_call, np.maximum(S - K, 0), np.maximum(K - S, 0))
@@ -107,7 +96,7 @@ def main():
     print("   PASS" if ok else "   FAIL")
     failures += not ok
 
-    # 5. Greeks have the right signs
+  
     print("5. Greek signs for typical at-the-money options")
     n = 2000
     S = np.full(n, 100.0)
@@ -132,7 +121,7 @@ def main():
             print(f"   {label} {name}: {'PASS' if passed else 'FAIL'}")
             failures += not passed
 
-    # 6. Speed 
+
     print("6. Speed test: implied volatility + Greeks for 200,000 options")
     n = 200_000
     S = rng.uniform(20, 400, n)

@@ -1,13 +1,3 @@
-"""
-Step 1: validate the final modeling dataset.
-
-Run from the repository root:
-    python modeling/01_validate_dataset.py
-
-Checks missing/infinite values, labels, class balance, leakage and train/test design.
-Saves modeling/outputs/dataset_validation_report.txt
-"""
-
 import numpy as np
 import pandas as pd
 

@@ -1,12 +1,3 @@
-"""
-Step 3: evaluate and compare both models on the held-out, later-in-time test set.
-
-Run from the repository root:
-    python modeling/03_evaluate_models.py
-
-Saves modeling/outputs/model_comparison.csv, confusion_matrices.png, precision_recall_curves.png
-"""
-
 import joblib
 import matplotlib
 matplotlib.use("Agg")

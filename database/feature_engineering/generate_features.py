@@ -1,24 +1,3 @@
-"""
-Generate the entry-date features and (optionally) write them to option_features.
-
-Run from the repository root. Reading and calculating never changes the database:
-
-    python database/feature_engineering/generate_features.py --sample          # quick test (about 3,000 rows)
-    python database/feature_engineering/generate_features.py                   # full calculation, NO writing
-    python database/feature_engineering/generate_features.py --write           # full run, inserts into Neon
-
-Options
-    --tickers AAPL,KO     only these companies
-    --sample              about 0.2% of contracts (every 500th contract_id), for fast checks
-    --all-observations    also create rows for observations that can never be an entry
-                          (zero ask, crossed or invalid quote). Default skips them to save storage.
-    --write               insert into option_features (asks you to type APPROVED first)
-    --overwrite           with --write, update rows that already exist instead of skipping them
-
-Safe to re-run: rows that already exist are skipped (or updated with --overwrite).
-Nothing is ever dropped, truncated or deleted.
-"""
-
 import argparse
 import math
 import sys
@@ -37,9 +16,6 @@ from feature_calculations import DB_COLUMNS, FEATURE_COLUMNS, build_features, pr
 
 SAMPLE_MODULUS = 500
 REPORT_DIR = Path(__file__).resolve().parent / "reports"
-
-# An observation can only be bought (entry) when the quote is valid. These are exactly the
-# entry-side conditions Person 2 uses, so every one of her eligible trades is covered.
 QUALITY_CONDITION = "o.ask > 0 AND o.bid >= 0 AND o.ask >= o.bid AND o.crossed_quote = FALSE"
 ENTRY_QUALITY = f"({QUALITY_CONDITION})"
 
@@ -54,7 +30,6 @@ def where_extra(sample, entry_quality_only):
 
 
 def count_rows(connection, ticker, sample, entry_quality_only):
-    """How many source rows exist, and how many are excluded and why (all per ticker)."""
     sample_filter = f" AND o.contract_id % {SAMPLE_MODULUS} = 0" if sample else ""
     row = connection.execute(text(f"""
         SELECT
@@ -117,11 +92,6 @@ def to_rows(features):
 
 
 def write_features(features, overwrite):
-    """
-    Fast bulk insert: COPY into a temporary table, then one INSERT ... SELECT into
-    option_features. Existing rows are skipped (or updated with --overwrite).
-    Returns the number of rows inserted or updated.
-    """
     column_list = ", ".join(DB_COLUMNS)
     if overwrite:
         updates = ", ".join(f"{c} = EXCLUDED.{c}" for c in FEATURE_COLUMNS)

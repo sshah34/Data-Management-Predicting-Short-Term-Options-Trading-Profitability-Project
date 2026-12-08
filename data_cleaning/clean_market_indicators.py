@@ -11,11 +11,6 @@ OUTPUT_DIR = BASE_DIR / "data" / "processed" / "market_indicators"
 
 OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
 
-
-# --------------------------------------------------
-# 1. VIX
-# --------------------------------------------------
-
 print("Processing VIX...")
 
 vix = pd.read_csv(RAW_DIR / "VIX_History.csv")
@@ -37,11 +32,6 @@ vix = vix[[
     "date", "vix_open", "vix_high", "vix_low", "vix_close"
 ]]
 
-
-# --------------------------------------------------
-# 2. Economic Policy Uncertainty (EPU)
-# --------------------------------------------------
-
 print("Processing EPU...")
 
 epu = pd.read_csv(RAW_DIR / "market_indicators" / "EPU_US_Daily.csv")
@@ -59,9 +49,6 @@ epu["epu"] = pd.to_numeric(
 epu = epu[["date", "epu"]]
 
 
-# --------------------------------------------------
-# 3. Geopolitical Risk (GPR)
-# --------------------------------------------------
 
 print("Processing GPR...")
 
@@ -91,9 +78,6 @@ for column in gpr_columns[1:]:
 gpr = gpr[gpr_columns]
 
 
-# --------------------------------------------------
-# 4. Treasury rates
-# --------------------------------------------------
 
 def clean_treasury_file(filename, source_column, output_column):
 
@@ -123,11 +107,6 @@ dgs1mo = clean_treasury_file(
 dgs3mo = clean_treasury_file(
     "DGS3MO.csv", "DGS3MO", "dgs3mo"
 )
-
-
-# --------------------------------------------------
-# 5. Merge all market indicator datasets
-# --------------------------------------------------
 
 print("\nMerging market indicators...")
 
@@ -171,11 +150,6 @@ market = market.rename(columns={"date": "observation_date"})
 output_file = OUTPUT_DIR / "all_market_indicators_cleaned.csv"
 
 market.to_csv(output_file, index=False)
-
-
-# --------------------------------------------------
-# 6. Cleaning summary
-# --------------------------------------------------
 
 print("\n--- MARKET INDICATORS CLEANING SUMMARY ---")
 

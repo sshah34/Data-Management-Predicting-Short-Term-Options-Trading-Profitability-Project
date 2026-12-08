@@ -1,19 +1,5 @@
 """
 American option pricing, implied volatility and Greeks (pure NumPy/SciPy, no database).
-
-Valuation method
-----------------
-Every option in this project is American-style, so the plain Black-Scholes formula
-(which is for European options) is not used. Instead we use the
-Barone-Adesi & Whaley (1987) quadratic approximation:
-
-    American price = European price (with a continuous dividend yield)
-                     + early-exercise premium
-
-It is a closed-form approximation, so it can be evaluated for hundreds of thousands
-of options at once with NumPy. A slow binomial tree is only used in
-test_american_options.py to check that this approximation is accurate.
-
 Symbols
 -------
 S = underlying price      K = strike         T = time to expiration in years
@@ -23,7 +9,7 @@ All rates and volatilities are decimals, not percentages.
 """
 
 import numpy as np
-from scipy.special import ndtr  # standard normal CDF, fast and vectorized
+from scipy.special import ndtr  # standard normal CDF
 
 SQRT_2PI = np.sqrt(2.0 * np.pi)
 MAX_NEWTON_STEPS = 60
@@ -244,7 +230,7 @@ def greeks(S, K, T, r, q, sigma, is_call):
 
     base = price()
 
-    h = 0.01 * S                                   # 1% stock bump
+    h = 0.01 * S               
     up, down = price(s=S + h), price(s=S - h)
     delta = (up - down) / (2.0 * h)
     gamma = (up - 2.0 * base + down) / (h ** 2)

@@ -1,10 +1,4 @@
 """
-Turns joined source rows into the option_features columns (no database access here).
-
-Everything is calculated from information available on the observation date itself
-(the end-of-day option quote, the same day's stock close, and rates and dividends
-published on or before that day). Nothing from the three-day exit is used.
-
 Input DataFrames
 ----------------
 obs        one row per option observation, columns:
@@ -102,7 +96,7 @@ def trailing_dividend_yield(obs, dividends):
 
 
 def _clean(values):
-    """Round to 8 decimals and turn infinities / absurdly large numbers into missing values."""
+    #Round to 8 decimals and turn infinities / really large numbers into missing values
     values = np.asarray(values, dtype=float)
     bad = ~np.isfinite(values) | (np.abs(values) >= MAX_ABS_VALUE)
     values = np.round(values, 8)
@@ -113,7 +107,7 @@ def _clean(values):
 def build_features(obs, rates, dividends):
     """
     Returns a DataFrame with the option_features columns plus two helper columns that
-    are NOT stored in the database:
+    are not stored in the database:
         iv_status         'ok' or the reason implied volatility (and the Greeks) is missing
         price_check_error |model price at the solved IV - observed mid price|
     """
@@ -157,8 +151,7 @@ def build_features(obs, rates, dividends):
     )
     div_yield = np.where(np.isfinite(div_yield), div_yield, np.nan)
 
-    intrinsic = np.where(is_call, np.maximum(stock_clean - strike, 0.0),
-                         np.maximum(strike - stock_clean, 0.0))
+    intrinsic = np.where(is_call, np.maximum(stock_clean - strike, 0.0), np.maximum(strike - stock_clean, 0.0))
     upper_bound = np.where(is_call, stock_clean, strike)
 
     # Reason an option cannot be given an implied volatility (first matching reason wins)
