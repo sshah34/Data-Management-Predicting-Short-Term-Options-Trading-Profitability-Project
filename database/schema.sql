@@ -1,12 +1,12 @@
 
--- 1. Companies
+-- companies
 CREATE TABLE companies (
     ticker VARCHAR(10) PRIMARY KEY,
     company_name VARCHAR(100) NOT NULL
 );
 
 
--- 2. Option Contracts
+-- option contracts
 CREATE TABLE option_contracts (
     contract_id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
     ticker VARCHAR(10) NOT NULL,
@@ -23,7 +23,7 @@ CREATE TABLE option_contracts (
 );
 
 
--- 3. Stock Observations
+-- stock observations
 CREATE TABLE stock_observations (
     ticker VARCHAR(10) NOT NULL,
     observation_date DATE NOT NULL,
@@ -55,7 +55,7 @@ CREATE TABLE stock_observations (
 );
 
 
--- 4. Market Indicators
+-- market indicators
 CREATE TABLE market_indicators (
     observation_date DATE PRIMARY KEY,
 
@@ -79,7 +79,7 @@ CREATE TABLE market_indicators (
 );
 
 
--- 5. Dividends
+-- dividends
 CREATE TABLE dividends (
     ticker VARCHAR(10) NOT NULL,
     ex_dividend_date DATE NOT NULL,
@@ -93,7 +93,7 @@ CREATE TABLE dividends (
 );
 
 
--- 6. Option Observations
+-- option observations
 CREATE TABLE option_observations (
     contract_id BIGINT NOT NULL,
     observation_date DATE NOT NULL,
@@ -128,7 +128,7 @@ CREATE TABLE option_observations (
 );
 
 
--- 7. Option Features
+-- option features
 CREATE TABLE option_features (
     contract_id BIGINT NOT NULL,
     observation_date DATE NOT NULL,
@@ -159,7 +159,7 @@ CREATE TABLE option_features (
 );
 
 
--- 8. Prediction Dataset
+-- prediction dataset
 CREATE TABLE prediction_dataset (
     prediction_id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
 
@@ -189,7 +189,7 @@ CREATE TABLE prediction_dataset (
 );
 
 
--- Helpful indexes for common lookups
+-- helpful indexes for common lookups
 CREATE INDEX idx_option_contracts_ticker
     ON option_contracts(ticker);
 

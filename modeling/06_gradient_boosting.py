@@ -120,7 +120,6 @@ def main():
     )
     print(f"\nChosen share from validation: {chosen_share * 100:g}%")
 
-    # all training outcomes finish before the first test date
     final_fit = train.sample(
         n=min(len(train), FINAL_FIT_ROWS),
         random_state=RANDOM_STATE,
@@ -132,7 +131,6 @@ def main():
     model.fit(X_fit[FEATURES], y_fit)
     joblib.dump(model, MODEL_DIR / "gradient_boosting_careful.joblib", compress=3)
 
-    # Save the settings and decision rule so the result can be reproduced.
     settings = {
         "model": "HistGradientBoostingClassifier",
         "model_settings": MODEL_SETTINGS,
@@ -182,7 +180,6 @@ def main():
     )
     metrics.to_csv(OUTPUT_DIR / "06_gradient_boosting_metrics.csv", index=False)
 
-    # Resample whole test days, not individual rows, because rows from one date are related.
     day_rows = pd.DataFrame(
         {
             "entry_date": test["entry_date"].to_numpy(),
@@ -220,7 +217,6 @@ def main():
         columns=["Predicted not profitable", "Predicted profitable"],
     ).to_csv(OUTPUT_DIR / "06_confusion_matrix.csv")
 
-    # Show how the validation dates led to the selected flagging percentage.
     figure, axis = plt.subplots(figsize=(8, 4.5))
     share_labels = [f"{share * 100:g}%" for share in validation_table["flag_share"]]
     for column in validation_table.columns[1:-1]:
@@ -247,7 +243,6 @@ def main():
     figure.savefig(OUTPUT_DIR / "06_validation_gain.png", dpi=160)
     plt.close(figure)
 
-    # Save the confusion matrix as a chart too.
     figure, axis = plt.subplots(figsize=(6, 5))
     axis.imshow(matrix, cmap="Blues")
     axis.set_xticks([0, 1], ["Not profitable", "Profitable"])
@@ -301,7 +296,7 @@ def main():
         "\n".join(report) + "\n"
     )
 
-    # Compare the model with the baseline.
+    # compares model w/ baseline
     figure, axis = plt.subplots(figsize=(7, 4.5))
     bars = axis.bar(
         ["Always Not\nProfitable", f"Gradient Boosting\n(top {chosen_share * 100:g}%)"],
@@ -321,7 +316,6 @@ def main():
     figure.savefig(OUTPUT_DIR / "06_accuracy_comparison.png", dpi=160)
     plt.close(figure)
 
-    # Show whether the improvement comes from most days or just a few.
     figure, axis = plt.subplots(figsize=(9, 4.5))
     labels = [pd.Timestamp(date).strftime("%m-%d") for date in daily.index]
     axis.bar(labels, daily["gain_points"])

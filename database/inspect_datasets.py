@@ -4,7 +4,7 @@ from pathlib import Path
 
 BASE = Path("data/raw/Databases (final)")
 
-# One representative file per category, plus individual datasets
+# one representative file per category, plus individual datasets
 files = {
     "EPU": BASE / "market_indicators/EPU_US_Daily.csv",
     "GPR": BASE / "market_indicators/GPR_Daily_Recent.xls",

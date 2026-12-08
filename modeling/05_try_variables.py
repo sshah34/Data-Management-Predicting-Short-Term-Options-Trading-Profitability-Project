@@ -10,7 +10,6 @@ Run from the repository root (each option takes about 1-3 minutes):
 Every option saves charts (PNG) and tables (CSV) to modeling/outputs/ whose names start with 05_.
 
 Honest method:
--------------
 Choices (variable sets, the share of trades to flag) are made on earlier, validation data only.
 The test set (the last 20% of dates) is used only to report the final result.
 """
@@ -37,7 +36,7 @@ FIT_ROWS = 250_000
 TEAL, AMBER, GRAY = "#0f766e", "#d99a2b", "#6b7280"
 MARKET = [c for g in ("Market volatility (VIX)", "Economic uncertainty (EPU)",
                       "Geopolitical risk (GPR)", "Interest rates") for c in FEATURE_GROUPS[g]]
-# Extra variables built only from entry-date information
+# extra vars made from entry-date info
 ENGINEERED = ["ask_est", "ask_pct_of_stock", "intrinsic_value", "time_value_frac", "theta_over_ask",
               "leverage", "vega_over_ask", "log_dte", "dist_from_atm", "entry_dow"]
 FEATURE_SETS = {
@@ -48,8 +47,7 @@ FEATURE_SETS = {
 }
 FLAG_SHARES = [0.002, 0.005, 0.01, 0.02, 0.03, 0.05, 0.10, 0.20]   # share of trades flagged "profitable"
 
-# Boosting settings. The "careful" one is deliberately small and heavily regularized, which
-# generalizes better to later dates than a flexible model.
+# boosting settings
 BOOSTING_DEFAULT = dict(max_iter=200, learning_rate=0.06, max_depth=6, min_samples_leaf=200, l2_regularization=1.0)
 BOOSTING_CAREFUL = dict(max_iter=150, learning_rate=0.05, max_depth=3, min_samples_leaf=1000, l2_regularization=10.0)
 
@@ -109,7 +107,7 @@ def prepare():
     return data, train, test
 
 
-# 1. variable sets
+# variable sets
 def feature_sets(data):
     (Xf, yf), (Xv, yv), (Xt, yt) = data["fit"], data["val"], data["test"]
     rows = []
@@ -140,7 +138,7 @@ def feature_sets(data):
     print("Saved 05_variable_sets.png / .csv\n")
 
 
-# 2. drop-one-group
+# drop-one-group
 def ablate(data):
     (Xf, yf), (Xv, yv), (Xt, yt) = data["fit"], data["val"], data["test"]
 
@@ -176,7 +174,7 @@ def ablate(data):
     print("Saved 05_drop_one_group.png / .csv\n")
 
 
-# 3. accuracy vs baseline
+# accuracy vs baseline
 def thresholds(data):
     (Xf, yf), (Xv, yv), (Xt, yt) = data["fit"], data["val"], data["test"]
     cols = FEATURES
@@ -233,7 +231,7 @@ def thresholds(data):
     print("Saved 05_accuracy_vs_baseline.png, 05_top_score_precision.png, 05_accuracy_by_flag_share.csv\n")
 
 
-# 4. validated method
+# validated method
 def beat_baseline(train, test):
     """
     Decision rule: flag only the top q% of trades (by model score) as 'profitable'; call the rest
@@ -265,7 +263,7 @@ def beat_baseline(train, test):
     gain, precision, flagged = flag_result(yt, scores, chosen)
     accuracy = baseline + gain
 
-    # Is the gain consistent across test days? (resample days to see how uncertain it is)
+    # resample days to see how uncertain it is
     test = test.reset_index(drop=True)
     day = test["entry_date"].to_numpy()
     top = np.zeros(len(yt), dtype=bool)
