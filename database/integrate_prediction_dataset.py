@@ -117,7 +117,7 @@ def integrate_dataset(write=False):
             print("Not all entry features are available.")
             return
 
-        # Prevent concurrent writes during integration
+        # prevents concurrent writes during integration
         connection.execute(text("""
             LOCK TABLE prediction_dataset
             IN SHARE ROW EXCLUSIVE MODE

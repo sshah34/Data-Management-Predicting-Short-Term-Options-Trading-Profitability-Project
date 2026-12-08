@@ -17,7 +17,7 @@ def validate_profitability():
 
     print("--- FINAL PROFITABILITY VALIDATION ---")
 
-    # 1. Investigate extreme returns
+    # investigate extreme returns
     print("\n--- TOP 10 RETURNS ---")
 
     columns = [
@@ -38,7 +38,7 @@ def validate_profitability():
         .to_string(index=False)
     )
 
-    # 2. Examine low-premium options
+    # examine low-premium options
     extreme = df[df["return_pct"] > 100]
 
     print("\n--- EXTREME RETURN ANALYSIS ---")
@@ -47,7 +47,7 @@ def validate_profitability():
     print("Median entry premium:", extreme["entry_ask"].median())
     print("Maximum entry premium:", extreme["entry_ask"].max())
 
-    # 3. Compare Python and SQL calculations
+    # compare Python and SQL calculations
     with engine.connect() as connection:
         result = connection.execute(text(
             ELIGIBLE_TRADES + """

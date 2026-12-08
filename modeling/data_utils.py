@@ -37,7 +37,7 @@ def download_dataset():
             print(f"  {written:,} rows saved")
     if written == 0:
         DATASET_PATH.unlink(missing_ok=True)
-        raise SystemExit("The query returned no rows. Has Person 2 filled prediction_dataset yet?")
+        raise SystemExit("The query returned no rows.")
 
 
 def load_dataset(refresh=False):

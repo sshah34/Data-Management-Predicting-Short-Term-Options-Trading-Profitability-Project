@@ -9,7 +9,7 @@ def generate_dataset():
 
     df = calculate_profitability()
 
-    # Correct floating-point noise around break-even
+    # correct floating-point noise around break-even
     df["profit"] = df["profit"].round(8)
     df["return_pct"] = (
         df["profit"] / df["entry_ask"]
