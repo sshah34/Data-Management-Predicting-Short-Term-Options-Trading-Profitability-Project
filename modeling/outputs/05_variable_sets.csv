@@ -1,5 +1,0 @@
-Variable set,Variables,Validation PR-AUC,Test PR-AUC,Test ROC-AUC
-A: all 30 original variables,30,0.279,0.3983,0.7284
-B: without market-wide variables,17,0.245,0.3704,0.7193
-C: B + engineered variables,27,0.2434,0.3589,0.7119
-D: all 30 + engineered variables,40,0.2666,0.3942,0.7253

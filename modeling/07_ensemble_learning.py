@@ -1325,7 +1325,7 @@ def optimize_ensemble(validation):
     )
 
     summary.to_csv(
-        OUTPUT_DIR / "23_validation_summary.csv",
+        OUTPUT_DIR / "07_validation_summary.csv",
         index=False,
     )
 
@@ -1550,16 +1550,16 @@ def evaluate_final(
     table.index.name = "Strategy"
 
     table.to_csv(
-        OUTPUT_DIR / "23_ensemble_metrics.csv"
+        OUTPUT_DIR / "07_ensemble_metrics.csv"
     )
 
     prediction_table.to_csv(
-        OUTPUT_DIR / "23_test_predictions.csv",
+        OUTPUT_DIR / "07_test_predictions.csv",
         index=False,
     )
 
     pd.DataFrame(subgroup_results).to_csv(
-        OUTPUT_DIR / "23_call_put_metrics.csv",
+        OUTPUT_DIR / "07_call_put_metrics.csv",
         index=False,
     )
 
@@ -1620,7 +1620,7 @@ def evaluate_final(
             )
 
     pd.DataFrame(comparisons).to_csv(
-        OUTPUT_DIR / "23_benchmark_comparison.csv",
+        OUTPUT_DIR / "07_benchmark_comparison.csv",
         index=False,
     )
 
@@ -1696,7 +1696,7 @@ def main():
     )
 
     with open(
-        OUTPUT_DIR / "23_best_settings.json",
+        OUTPUT_DIR / "07_best_settings.json",
         "w",
     ) as file:
 
@@ -1712,7 +1712,7 @@ def main():
             "features": feature_sets,
             "strategies": strategies,
         },
-        MODEL_DIR / "23_ensemble_models.joblib",
+        MODEL_DIR / "07_ensemble_models.joblib",
         compress=3,
     )
 

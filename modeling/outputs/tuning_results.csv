@@ -1,9 +1,0 @@
-model,params,mean_test_score,std_test_score,rank_test_score
-logistic_regression,{'model__C': 0.01},0.3687163669481383,0.03556324672640526,1
-logistic_regression,{'model__C': 0.1},0.3649544418626262,0.03701353141018101,2
-logistic_regression,{'model__C': 1.0},0.3643577648576086,0.03711317027402213,3
-logistic_regression,{'model__C': 10.0},0.3642390222003813,0.037241108679417094,4
-random_forest,"{'model__max_depth': 8, 'model__min_samples_leaf': 50}",0.3938260440470116,0.037851050265736,1
-random_forest,"{'model__max_depth': 8, 'model__min_samples_leaf': 200}",0.38911503552450677,0.03892644743598488,4
-random_forest,"{'model__max_depth': 14, 'model__min_samples_leaf': 50}",0.3896222339720925,0.033807930632966866,3
-random_forest,"{'model__max_depth': 14, 'model__min_samples_leaf': 200}",0.3936769091225991,0.040929653982045226,2
