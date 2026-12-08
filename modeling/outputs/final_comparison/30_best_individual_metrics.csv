@@ -1,7 +1,0 @@
-Metric,Model family,Strategy,Original GB,Best observed,Target,Target achieved
-Accuracy,Time-weighted training,Historical and financial | 0 days (3%),0.772665,0.7790104968857935,0.78,False
-Precision,Time-weighted training,Historical and financial | 0 days (3%),0.657062,0.7628364757500297,0.7,True
-Recall,Probability calibration,Best F1,0.083248,0.8424729567307693,0.2,True
-F1,Linear regression,Validation F1,0.14777,0.4742771150919494,0.3,True
-ROC-AUC,Time-weighted training,Selected financial | 0 days (3%),0.703707,0.7271690449204234,0.75,False
-PR-AUC,Regime features,Historical and financial,0.410902,0.4435849106262494,0.45,False
