@@ -1,0 +1,50 @@
+{
+    "parameters": {
+        "feature_set": "Original",
+        "n_estimators": 100,
+        "max_depth": 14,
+        "min_samples_leaf": 113,
+        "max_features": 0.3,
+        "positive_weight": 3.0,
+        "criterion": "gini",
+        "max_samples": 0.6
+    },
+    "features": [
+        "implied_volatility",
+        "delta",
+        "gamma",
+        "theta",
+        "vega",
+        "rho",
+        "is_call",
+        "strike_price",
+        "days_to_expiration",
+        "moneyness",
+        "underlying_price",
+        "bid_ask_spread",
+        "bid_ask_spread_pct",
+        "volume",
+        "trade_count",
+        "bid_size",
+        "ask_size",
+        "vix_open",
+        "vix_high",
+        "vix_low",
+        "vix_close",
+        "epu",
+        "gprd",
+        "gprd_act",
+        "gprd_threat",
+        "gprd_ma7",
+        "gprd_ma30",
+        "dgs1mo",
+        "dgs3mo",
+        "dgs1"
+    ],
+    "thresholds": {
+        "Validation composite": 0.625,
+        "Validation F1": 0.275
+    },
+    "validation_composite": 0.9074509515548097,
+    "test_start": "2026-10-09T00:00:00.000000"
+}

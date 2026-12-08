@@ -1,0 +1,43 @@
+{
+    "algorithm": "Gradient Boosting",
+    "mode": "General",
+    "feature_set": "Original",
+    "features": [
+        "implied_volatility",
+        "delta",
+        "gamma",
+        "theta",
+        "vega",
+        "rho",
+        "is_call",
+        "strike_price",
+        "days_to_expiration",
+        "moneyness",
+        "underlying_price",
+        "bid_ask_spread",
+        "bid_ask_spread_pct",
+        "volume",
+        "trade_count",
+        "bid_size",
+        "ask_size",
+        "vix_open",
+        "vix_high",
+        "vix_low",
+        "vix_close",
+        "epu",
+        "gprd",
+        "gprd_act",
+        "gprd_threat",
+        "gprd_ma7",
+        "gprd_ma30",
+        "dgs1mo",
+        "dgs3mo",
+        "dgs1"
+    ],
+    "weight": 1.0,
+    "thresholds": {
+        "Validation composite": 0.575,
+        "Validation F1": 0.05
+    },
+    "validation_composite": 0.9220074662414888
+}

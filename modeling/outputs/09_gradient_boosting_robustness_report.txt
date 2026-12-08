@@ -1,0 +1,20 @@
+Model: Gradient Boosting
+Daily selection share: 3.00%
+Global selected trades: 8,433
+Daily selected trades: 8,426
+Global average return: 6.1865%
+Daily average return: -3.4061%
+Random average return: -23.0567%
+Daily improvement over random: +19.6506 points
+Profitable days: 4 of 13
+Profitable companies: 2 of 8
+Best daily average return: 20.2142%
+Worst daily average return: -17.7244%
+95% entry-date bootstrap interval: -9.0059% to 2.8333%
+
+Returns assume equal capital per trade.
+Daily ranking assumes all daily quotes are available.
+Overlapping trades are not independent.
+The bootstrap does not fully account for dependence
+between consecutive entry dates.
+Results are exploratory, not portfolio returns.
