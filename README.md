@@ -19,36 +19,88 @@ Our final prediction dataset contains 1,312,647 eligible trading windows, of whi
 3. Select File > Open Folder.
 4. Open the integrated terminal by selecting Terminal > New Terminal.
 
-All commands in this README should be executed from the root directory of the project. 
+All commands in this README should be executed from the root directory of the project.
 
 ## 2. Install Dependencies
 
-Python 3.13 was used during development. Make sure Python and the VS Code Python extension are installed.
+Python 3.9.6 was used to generate the final reported model results. Python 3.13 was also used during development. To reproduce the reported results, use Python 3.9.6 and the exact dependency versions specified below.
 
-Create a virtual environment:
+Make sure Conda and the VS Code Python extension are installed.
 
-python3 -m venv .venv
+Open a new terminal. If an existing Python virtual environment is active, deactivate it before creating and activating the Conda environment.
 
-
-Activate the virtual environment on macOS or Linux:
-
-
-source .venv/bin/activate
+Create a Conda environment:
 
 
-For Windows PowerShell:
+conda create -n cs210-reproduce python=3.9.6 -y
 
-```powershell
-.venv\Scripts\Activate.ps1
-```
-
-Install the required dependencies:
+Activate the environment:
 
 
-python -m pip install -r requirements.txt
+conda activate cs210-reproduce
 
 
-If necessary, select the virtual environment as the Python interpreter in VS Code using the Command Palette and selecting Python: Select Interpreter.
+Verify the Python version:
+
+
+python --version
+
+
+The expected output is:
+
+
+Python 3.9.6
+
+
+Do not activate a separate `.venv` while using the Conda environment.
+
+If the terminal displays a different Python version, verify the Conda environment directly:
+
+
+conda run -n cs210-reproduce python --version
+
+
+If necessary, select the Conda environment as the Python interpreter in VS Code using the Command Palette and selecting Python: Select Interpreter. Select the `cs210-reproduce` environment.
+
+Install the exact dependencies used to generate the reported model results by running the following command in the terminal:
+
+
+python -m pip install contourpy==1.3.0 cycler==0.12.1 et_xmlfile==2.0.0 fonttools==4.60.2 importlib_resources==6.5.2 joblib==1.5.3 kiwisolver==1.4.7 lightgbm==4.6.0 matplotlib==3.9.4 numpy==2.0.2 openpyxl==3.1.5 packaging==26.3 pandas==2.3.3 pillow==11.3.0 psycopg==3.2.13 psycopg-binary==3.2.13 pyparsing==3.3.3 python-dateutil==3.0.0 python-dotenv==1.2.1 pytz==2026.6 scikit-learn==1.6.1 scipy==1.13.1 seaborn==0.13.2 six==1.17.0 SQLAlchemy==2.0.59 threadpoolctl==3.7.0 typing_extensions==4.16.0 tzdata==2026.6 xlrd==2.0.2 zipp==3.23.1
+
+
+Verify that there are no dependency conflicts:
+
+
+python -m pip check
+
+
+Verify the installed dependency versions:
+
+
+python -m pip freeze
+
+
+The primary modeling dependencies are:
+
+| Dependency | Version |
+|---|---|
+| Python | 3.9.6 |
+| scikit-learn | 1.6.1 |
+| NumPy | 2.0.2 |
+| Pandas | 2.3.3 |
+| SciPy | 1.13.1 |
+| LightGBM | 4.6.0 |
+| Joblib | 1.5.3 |
+| Threadpoolctl | 3.7.0 |
+
+The general `requirements.txt` file is included for reference. When reproducing the final reported results, use the installation command above instead of installing or upgrading packages through `requirements.txt`.
+
+Differences in Python versions, dependency versions, hardware, and numerical libraries may affect model predictions and evaluation metrics.
+
+Whenever a new terminal is opened, activate the environment before running any project programs:
+
+conda activate cs210-reproduce
+
 
 ## 3. Database Access and Environment Setup
 
@@ -61,8 +113,10 @@ Make sure the provided `.env` file is located in the root directory of the proje
 If the `.env` file needs to be created manually, create a file named `.env` containing:
 
 
-DATABASE_URL= postgresql+psycopg://neondb_owner:npg_KhPUuWlb9q7R@ep-shiny-hill-bb5weq8v.c-15.us-east-1.aws.neon.tech/neondb?sslmode=require&channel_binding=require
+DATABASE_URL="+psycopg://neondb_owner:npg_KhPUuWlb9q7R@ep-shiny-hill-bb5weq8v.c-15.us-east-1.aws.neon.tech/neondb?sslmode=require&channel_binding=require"
 
+
+Replace the placeholder with the database connection URL provided privately through the project submission.
 
 The project structure should look similar to the following:
 
@@ -122,9 +176,7 @@ Run the following program to inspect the database schema:
 
 python database/verify_schema.py
 
-
 Run the database validation program:
-
 
 python database/validate_database.py
 
@@ -164,6 +216,7 @@ This program retrieves the modeling dataset from Neon using the SQL query locate
 
 
 database/feature_engineering/sql/modeling_dataset.sql
+
 
 The program checks the dataset for missing values, duplicate observations, class imbalance, invalid values, and potential data leakage.
 
@@ -230,7 +283,22 @@ Individual modeling programs may take several minutes or longer to complete depe
 To reproduce the final model without repeating the earlier model experiments, complete the dependency installation and database connection steps, then run:
 
 
+conda activate cs210-reproduce
+
+
+Verify that the correct Python version is being used:
+
+
+python --version
+
+
+Run the following two commands separately:
+
+
 python modeling/01_validate_dataset.py
+
+
+
 python modeling/07_ensemble_learning.py
 
 
@@ -246,7 +314,9 @@ modeling/outputs/
 
 Trained machine learning models are saved in:
 
+
 modeling/models/
+
 
 The final selected model achieved the following results:
 
