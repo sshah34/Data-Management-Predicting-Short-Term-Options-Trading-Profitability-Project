@@ -110,11 +110,7 @@ The database connection URL is provided privately through the project submission
 
 Make sure the provided `.env` file is located in the root directory of the project.
 
-If the `.env` file needs to be created manually, create a file named `.env` containing:
-
-
-DATABASE_URL="+psycopg://neondb_owner:npg_KhPUuWlb9q7R@ep-shiny-hill-bb5weq8v.c-15.us-east-1.aws.neon.tech/neondb?sslmode=require&channel_binding=require"
-
+If the `.env` file needs to be created manually, create a file named `.env`. The url should be in the zip file located in the submitted drive.
 
 Replace the placeholder with the database connection URL provided privately through the project submission.
 
